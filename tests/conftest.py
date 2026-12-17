@@ -9,6 +9,7 @@ os.environ["JWT_SECRET"] = "segredo-so-para-testes-" + "x" * 32
 os.environ["DEMO_PASSWORD_CLIENTE"] = "cliente-teste"
 os.environ["DEMO_PASSWORD_GESTOR"] = "gestor-teste"
 os.environ["DEMO_PASSWORD_OPERADOR"] = "operador-teste"
+os.environ["DATA_REFERENCIA"] = "2026-12-01"
 
 from app.inicializacao import inicializar  # noqa: E402
 

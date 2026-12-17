@@ -1,8 +1,9 @@
 """Configuração da aplicação, lida de variáveis de ambiente (ou do ficheiro .env)."""
 
+from datetime import date
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,6 +18,13 @@ class Settings(BaseSettings):
     demo_password_gestor: str = Field(default="", repr=False)
     demo_password_operador: str = Field(default="", repr=False)
     product_config_path: str = "config/produto.json"
+    # Só para demonstração: fixa a "data de hoje" usada na validação da adesão (AAAA-MM-DD).
+    data_referencia: date | None = None
+
+    @field_validator("data_referencia", mode="before")
+    @classmethod
+    def _vazio_e_nenhum(cls, valor):
+        return None if valor in ("", None) else valor
 
     @property
     def cors_origin_list(self) -> list[str]:

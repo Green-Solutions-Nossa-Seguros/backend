@@ -24,7 +24,7 @@ def test_auditoria_nao_aceita_alteracoes(sql):
 
 
 def test_configuracao_inicial_carregada():
-    from app.servicos.produto import config_activa
+    from app.servicos.produto import config_versao
     with SessionLocal() as db:
-        c = config_activa(db)
-        assert c.versao == 1 and c.conteudo["limiares_p30_mm"]["severo_min"] == 35
+        c = config_versao(db, 1)
+        assert c.criado_por == "sistema" and c.conteudo["limiares_p30_mm"]["severo_min"] == 35
