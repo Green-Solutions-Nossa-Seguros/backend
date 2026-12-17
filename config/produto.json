@@ -1,0 +1,46 @@
+{
+  "id": "milho-planalto-central-demo",
+  "versao": 1,
+  "estado": "DEMONSTRATIVO",
+  "nome": "Protecção Rural — Seguro Paramétrico Agrícola",
+  "cultura": "Milho",
+  "regiao_por_defeito": "huambo",
+  "indicador": "P30 — precipitação acumulada em 30 dias",
+  "riscos": ["Seca", "Excesso de precipitação", "Seca + excesso de precipitação"],
+  "fases": {
+    "Floração": { "inicio_dias_apos_sementeira": 60, "fim_dias_apos_sementeira": 90 },
+    "Crescimento vegetativo": { "inicio_dias_apos_sementeira": null, "fim_dias_apos_sementeira": null, "TODO": "Janela não definida no protótipo; confirmar com a equipa." },
+    "Enchimento do grão": { "inicio_dias_apos_sementeira": null, "fim_dias_apos_sementeira": null, "TODO": "Janela não definida no protótipo; confirmar com a equipa." }
+  },
+  "subscricao": {
+    "dias_minimos_antes_da_janela": null,
+    "TODO": "Data limite de adesão antes do início da janela por definir."
+  },
+  "limiares_p30_mm": {
+    "normal_min": 90,
+    "moderado_min": 60,
+    "severo_min": 35,
+    "nota": "Limiar P30 demonstrativo. A apólice final deve usar limiares calibrados na série histórica e aprovados pela NOSSA."
+  },
+  "taxas_indemnizacao": {
+    "normal": 0,
+    "moderado": 0.25,
+    "severo": 0.5,
+    "extremo": 1
+  },
+  "preco": {
+    "metodo": "burning cost demonstrativo",
+    "taxa_historica": 0.071,
+    "carregamento": 0.35,
+    "TODO": "taxa_historica é fixa no protótipo; substituir pelo cálculo sobre a série histórica CHIRPS."
+  },
+  "qualidade_dados": {
+    "completude_minima_pct": 90,
+    "diferenca_maxima_fontes_pct": 30
+  },
+  "regioes": {
+    "huambo": { "nome": "Huambo", "zona": "Planalto Central", "latitude": -12.776, "longitude": 15.739 },
+    "huila": { "nome": "Huíla", "zona": "Sul de Angola", "latitude": -14.92, "longitude": 13.49 },
+    "benguela": { "nome": "Benguela", "zona": "Litoral Centro", "latitude": -12.58, "longitude": 13.41 }
+  }
+}
