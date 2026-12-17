@@ -1,0 +1,26 @@
+# API + PostgreSQL. Valores lidos do ficheiro .env (ver .env.example).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: agritech
+      POSTGRES_USER: agritech
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - dados_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agritech"]
+      interval: 5s
+      retries: 10
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://agritech:${POSTGRES_PASSWORD}@db:5432/agritech
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  dados_pg:
