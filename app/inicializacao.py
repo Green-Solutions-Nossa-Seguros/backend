@@ -6,6 +6,7 @@ from alembic import command
 from alembic.config import Config
 
 from app.db import SessionLocal, engine
+from app.seguranca import criar_utilizadores_demo, validar_segredo
 from app.servicos import produto
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -21,7 +22,9 @@ def migrar() -> None:
 
 
 def inicializar() -> None:
+    validar_segredo()
     migrar()
     with SessionLocal() as db:
         produto.carregar_inicial(db)
+        criar_utilizadores_demo(db)
         db.commit()
