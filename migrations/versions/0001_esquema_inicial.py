@@ -149,6 +149,7 @@ def upgrade() -> None:
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('decisao_id', sa.Integer(), nullable=False),
     sa.Column('apolice_id', sa.Integer(), nullable=False),
+    sa.Column('chave', sa.String(length=80), nullable=False),
     sa.Column('montante', sa.Float(), nullable=False),
     sa.Column('estado', sa.String(length=16), nullable=False),
     sa.Column('referencia', sa.String(length=48), nullable=False),
@@ -157,6 +158,7 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['apolice_id'], ['apolices.id'], ),
     sa.ForeignKeyConstraint(['decisao_id'], ['decisoes.id'], ),
     sa.PrimaryKeyConstraint('id'),
+    sa.UniqueConstraint('chave'),
     sa.UniqueConstraint('decisao_id')
     )
     # ### end Alembic commands ###

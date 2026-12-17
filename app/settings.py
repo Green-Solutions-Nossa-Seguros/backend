@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     demo_password_gestor: str = Field(default="", repr=False)
     demo_password_operador: str = Field(default="", repr=False)
     product_config_path: str = "config/produto.json"
+    # Chave para sistemas externos (INAMET, GGPEN, recolha CHIRPS/ERA5) enviarem eventos sem login.
+    ingest_api_key: str = Field(default="", repr=False)
     # Só para demonstração: fixa a "data de hoje" usada na validação da adesão (AAAA-MM-DD).
     data_referencia: date | None = None
 

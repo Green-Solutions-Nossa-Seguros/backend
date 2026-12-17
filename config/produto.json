@@ -6,11 +6,26 @@
   "cultura": "Milho",
   "regiao_por_defeito": "huambo",
   "indicador": "P30 — precipitação acumulada em 30 dias",
-  "riscos": ["Seca", "Excesso de precipitação", "Seca + excesso de precipitação"],
+  "riscos": [
+    "Seca",
+    "Excesso de precipitação",
+    "Seca + excesso de precipitação"
+  ],
   "fases": {
-    "Floração": { "inicio_dias_apos_sementeira": 60, "fim_dias_apos_sementeira": 90 },
-    "Crescimento vegetativo": { "inicio_dias_apos_sementeira": null, "fim_dias_apos_sementeira": null, "TODO": "Janela não definida no protótipo; confirmar com a equipa." },
-    "Enchimento do grão": { "inicio_dias_apos_sementeira": null, "fim_dias_apos_sementeira": null, "TODO": "Janela não definida no protótipo; confirmar com a equipa." }
+    "Floração": {
+      "inicio_dias_apos_sementeira": 60,
+      "fim_dias_apos_sementeira": 90
+    },
+    "Crescimento vegetativo": {
+      "inicio_dias_apos_sementeira": null,
+      "fim_dias_apos_sementeira": null,
+      "TODO": "Janela não definida no protótipo; confirmar com a equipa."
+    },
+    "Enchimento do grão": {
+      "inicio_dias_apos_sementeira": null,
+      "fim_dias_apos_sementeira": null,
+      "TODO": "Janela não definida no protótipo; confirmar com a equipa."
+    }
   },
   "subscricao": {
     "dias_minimos_antes_da_janela": null,
@@ -38,9 +53,29 @@
     "completude_minima_pct": 90,
     "diferenca_maxima_fontes_pct": 30
   },
+  "fontes": {
+    "principal": "chirps",
+    "confirmacao": "nasa_power",
+    "nota": "Fonte principal e de confirmação, como no protótipo (CHIRPS v2 principal; NASA POWER complementar). Trocar aqui, sem reconstruir."
+  },
   "regioes": {
-    "huambo": { "nome": "Huambo", "zona": "Planalto Central", "latitude": -12.776, "longitude": 15.739 },
-    "huila": { "nome": "Huíla", "zona": "Sul de Angola", "latitude": -14.92, "longitude": 13.49 },
-    "benguela": { "nome": "Benguela", "zona": "Litoral Centro", "latitude": -12.58, "longitude": 13.41 }
+    "huambo": {
+      "nome": "Huambo",
+      "zona": "Planalto Central",
+      "latitude": -12.776,
+      "longitude": 15.739
+    },
+    "huila": {
+      "nome": "Huíla",
+      "zona": "Sul de Angola",
+      "latitude": -14.92,
+      "longitude": 13.49
+    },
+    "benguela": {
+      "nome": "Benguela",
+      "zona": "Litoral Centro",
+      "latitude": -12.58,
+      "longitude": 13.41
+    }
   }
 }

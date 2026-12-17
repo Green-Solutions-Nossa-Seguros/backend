@@ -113,6 +113,7 @@ class Pagamento(Base):
     __tablename__ = "pagamentos"
     id: Mapped[int] = mapped_column(primary_key=True)
     decisao_id: Mapped[int] = mapped_column(ForeignKey("decisoes.id"), unique=True)  # nunca dois pagamentos por decisão
+    chave: Mapped[str] = mapped_column(String(80), unique=True)  # apólice|início da janela: nunca dois pagamentos por janela
     apolice_id: Mapped[int] = mapped_column(ForeignKey("apolices.id"))
     montante: Mapped[float] = mapped_column(Float)
     estado: Mapped[str] = mapped_column(String(16))  # PAGO (simulado)

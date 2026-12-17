@@ -15,3 +15,19 @@ def leituras_cenario(cenario: str, inicio: date) -> list[tuple[date, float]]:
     """Leituras diárias (data, mm) do cenário, alinhadas ao início da janela da apólice."""
     valores = CENARIOS[cenario]["valores"]
     return [(inicio + timedelta(days=i), float(v)) for i, v in enumerate(valores)]
+
+
+# Cenários de excepção (mesmas percentagens que o protótipo mostra: completude 83%, diferença 34%)
+PADRAO_DADOS_INSUFICIENTES = PADRAO_SECA_SEVERA[:25]  # 25 de 30 dias → 83%
+PADRAO_CONFIRMACAO_CONFLITO = [2] * 20 + [3] * 10  # P30 = 70 mm vs 46 mm → diferença 34%
+
+CENARIOS.update({
+    "dados_insuficientes": {"nome": "Dados insuficientes", "valores": PADRAO_DADOS_INSUFICIENTES},
+    "conflito_fontes": {"nome": "Conflito entre fontes", "valores": PADRAO_SECA_SEVERA,
+                        "confirmacao": PADRAO_CONFIRMACAO_CONFLITO},
+})
+
+
+def leituras_confirmacao(cenario: str, inicio: date) -> list[tuple[date, float]]:
+    valores = CENARIOS[cenario].get("confirmacao", [])
+    return [(inicio + timedelta(days=i), float(v)) for i, v in enumerate(valores)]

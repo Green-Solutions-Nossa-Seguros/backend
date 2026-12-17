@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import apolices, auth, produto
+from app.api import apolices, auth, operacoes, produto
 from app.inicializacao import inicializar
 from app.settings import get_settings
 
@@ -42,6 +42,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(produto.router)
     app.include_router(apolices.router)
+    app.include_router(operacoes.router)
     return app
 
 

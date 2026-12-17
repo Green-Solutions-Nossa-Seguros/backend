@@ -4,7 +4,7 @@ import os
 import tempfile
 
 _dir = tempfile.mkdtemp(prefix="agritech-testes-")
-os.environ["DATABASE_URL"] = f"sqlite:///{_dir}/testes.db"
+os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{_dir}/testes.db"
 os.environ["JWT_SECRET"] = "segredo-so-para-testes-" + "x" * 32
 os.environ["DEMO_PASSWORD_CLIENTE"] = "cliente-teste"
 os.environ["DEMO_PASSWORD_GESTOR"] = "gestor-teste"
