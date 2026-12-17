@@ -1,0 +1,15 @@
+"""Cada sessão de testes usa uma base SQLite nova num directório temporário."""
+
+import os
+import tempfile
+
+_dir = tempfile.mkdtemp(prefix="agritech-testes-")
+os.environ["DATABASE_URL"] = f"sqlite:///{_dir}/testes.db"
+os.environ["JWT_SECRET"] = "segredo-so-para-testes-" + "x" * 32
+os.environ["DEMO_PASSWORD_CLIENTE"] = "cliente-teste"
+os.environ["DEMO_PASSWORD_GESTOR"] = "gestor-teste"
+os.environ["DEMO_PASSWORD_OPERADOR"] = "operador-teste"
+
+from app.inicializacao import inicializar  # noqa: E402
+
+inicializar()

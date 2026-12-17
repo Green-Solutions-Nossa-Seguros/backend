@@ -1,16 +1,26 @@
 """Ponto de entrada da API NOSSA AGRITECH — Protecção Rural."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.inicializacao import inicializar
 from app.settings import get_settings
 
 VERSION = "0.1.0"
 
 
+@asynccontextmanager
+async def ciclo_de_vida(_: FastAPI):
+    inicializar()  # migrações + configuração inicial do produto
+    yield
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
+        lifespan=ciclo_de_vida,
         title="NOSSA AGRITECH — Protecção Rural (API)",
         version=VERSION,
         description="Backend do seguro paramétrico agrícola (protótipo do Hackathon NOSSA | ITEL 2026). "
